@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEMUMAX | Shop Like a Billionaire — Lightning Deals & Free Shipping</title>
+  <title>SNAPBOX | Factory-Direct Deals, Shoes, Bags & Tech</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
@@ -16,31 +16,31 @@
       <span class="sep">|</span>
       <span><i class="fa-solid fa-shield-halved"></i> <strong>90-Day Free Returns</strong> & Price Adjustment</span>
       <span class="sep hide-mobile">|</span>
-      <span class="hide-mobile"><i class="fa-solid fa-bolt"></i> Use code <strong>TEMU20</strong> for 20% OFF at checkout</span>
+      <span class="hide-mobile"><i class="fa-solid fa-bolt"></i> Use code <strong>SNAP20</strong> for 20% OFF at checkout</span>
     </div>
   </div>
 
   <!-- MAIN STICKY HEADER -->
   <header class="site-header">
     <div class="header-main">
-      <a href="#" class="brand-logo" onclick="resetFilters()">
-        <div class="logo-box">TEMU<span>MAX</span></div>
+      <a href="#home" class="brand-logo" onclick="navigateTo('home'); return false;">
+        <div class="logo-box">SNAP<span>BOX</span></div>
       </a>
 
-      <div class="quick-links hide-tablet">
-        <button class="q-link" onclick="filterByTag('lightning')"><i class="fa-solid fa-bolt"></i> Lightning Deals</button>
-        <button class="q-link" onclick="filterByTag('bestseller')"><i class="fa-solid fa-fire"></i> Best Sellers</button>
-        <button class="q-link" onclick="filterByTag('toprated')"><i class="fa-solid fa-star"></i> 5-Star Rated</button>
+      <div class="quick-links">
+        <button class="q-link" onclick="navigateTo('deals-page', 'lightning')"><i class="fa-solid fa-bolt"></i> Lightning Deals</button>
+        <button class="q-link" onclick="navigateTo('deals-page', 'bestseller')"><i class="fa-solid fa-fire"></i> Best Sellers</button>
+        <button class="q-link" onclick="navigateTo('deals-page', 'toprated')"><i class="fa-solid fa-star"></i> 5-Star Rated</button>
       </div>
 
       <div class="search-wrapper">
-        <input type="text" id="searchInput" placeholder="Search shoes, bags, earbuds, smartwatches, kitchen..." autocomplete="off" />
-        <button class="clear-search" id="clearSearchBtn" title="Clear search"><i class="fa-solid fa-xmark"></i></button>
+        <input type="text" id="searchInput" placeholder="Search shoes, bags, earbuds, smartwatches..." autocomplete="off" />
+        <button class="clear-search" id="clearSearchBtn" title="Clear"><i class="fa-solid fa-xmark"></i></button>
         <button class="search-submit" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
       </div>
 
       <div class="header-actions">
-        <button class="action-btn" id="openOrdersBtn" title="Track Orders">
+        <button class="action-btn" onclick="navigateTo('track-order')">
           <i class="fa-regular fa-clipboard"></i>
           <div class="action-text">
             <small>Returns &</small>
@@ -56,7 +56,7 @@
       </div>
     </div>
 
-    <!-- CLASSIFICATION / CATEGORY NAVIGATION BAR -->
+    <!-- CLASSIFICATION NAVIGATION BAR -->
     <nav class="category-nav" aria-label="Product Classifications">
       <div class="category-track" id="categoryTabs">
         <button class="cat-pill active" data-category="all"><i class="fa-solid fa-border-all"></i> All Categories</button>
@@ -72,102 +72,114 @@
     </nav>
   </header>
 
-  <!-- FRONT PAGE HERO BANNER -->
-  <section class="hero-section">
-    <div class="hero-container">
-      <div class="hero-left">
-        <span class="hero-pill">⚡ MEGA FACTORY CLEARANCE • UP TO 85% OFF</span>
-        <h1>Shop Like a Billionaire.<br>Pay Factory-Direct Prices.</h1>
-        <p>Millions of viral shoes, luxury-look bags, smart gadgets, and home essentials shipped straight from verified manufacturers.</p>
-        <div class="hero-cta-row">
-          <a href="#salesSection" class="btn-primary-hero">Shop Lightning Deals <i class="fa-solid fa-arrow-right"></i></a>
-          <div class="countdown-pill">
-            <span><i class="fa-regular fa-clock"></i> Ends in:</span>
-            <div class="timer-digits">
-              <span id="timerH">05</span>:<span id="timerM">48</span>:<span id="timerS">59</span>
+  <!-- ========================================================= -->
+  <!-- VIEW 1: MAIN STOREFRONT HOME PAGE                         -->
+  <!-- ========================================================= -->
+  <div id="storefrontView">
+    <!-- HERO BANNER -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <div class="hero-left">
+          <span class="hero-pill">⚡ SNAPBOX FACTORY CLEARANCE • UP TO 85% OFF</span>
+          <h1>Shop Smart. Save Big.<br>Pay Factory-Direct Prices.</h1>
+          <p>Discover viral sneakers, luxury-look bags, wireless earbuds, and everyday essentials shipped directly from verified manufacturers.</p>
+          <div class="hero-cta-row">
+            <a href="#salesSection" class="btn-primary-hero">Shop Lightning Deals <i class="fa-solid fa-arrow-right"></i></a>
+            <div class="countdown-pill">
+              <span><i class="fa-regular fa-clock"></i> Ends in:</span>
+              <div class="timer-digits">
+                <span id="timerH">05</span>:<span id="timerM">48</span>:<span id="timerS">59</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-perk-card" onclick="navigateTo('shipping-policy')" style="cursor:pointer;">
+            <i class="fa-solid fa-truck-fast"></i>
+            <div>
+              <strong>Free Express Shipping</strong>
+              <p>On every single order nationwide</p>
+            </div>
+          </div>
+          <div class="hero-perk-card" onclick="navigateTo('return-policy')" style="cursor:pointer;">
+            <i class="fa-solid fa-rotate-left"></i>
+            <div>
+              <strong>90-Day Free Returns</strong>
+              <p>Hassle-free refund & price protection</p>
+            </div>
+          </div>
+          <div class="hero-perk-card" onclick="navigateTo('purchase-protection')" style="cursor:pointer;">
+            <i class="fa-solid fa-lock"></i>
+            <div>
+              <strong>100% Safe Payments</strong>
+              <p>Card, Transfer, Paystack & Pay on Delivery</p>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="hero-right">
-        <div class="hero-perk-card">
-          <i class="fa-solid fa-truck-fast"></i>
-          <div>
-            <strong>Free Shipping</strong>
-            <p>On every single order</p>
+    <!-- LIGHTNING DEALS STRIP -->
+    <section class="lightning-section" id="salesSection">
+      <div class="container">
+        <div class="lightning-header">
+          <div class="lightning-title">
+            <h2><i class="fa-solid fa-bolt"></i> LIGHTNING DEALS</h2>
+            <span class="live-badge">LIMITED STOCK</span>
           </div>
+          <button class="view-all-link" onclick="navigateTo('deals-page', 'lightning')">Open Full Lightning Deals Page <i class="fa-solid fa-chevron-right"></i></button>
         </div>
-        <div class="hero-perk-card">
-          <i class="fa-solid fa-rotate-left"></i>
-          <div>
-            <strong>90-Day Returns</strong>
-            <p>1st return free on every order</p>
-          </div>
-        </div>
-        <div class="hero-perk-card">
-          <i class="fa-solid fa-lock"></i>
-          <div>
-            <strong>Safe Payments</strong>
-            <p>Card, Transfer & Pay on Delivery</p>
-          </div>
-        </div>
+        <div class="lightning-strip" id="lightningStrip"></div>
       </div>
+    </section>
+
+    <!-- MAIN CATALOG SECTION -->
+    <main class="catalog-section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="toolbar-left">
+            <h2 id="catalogHeading">All Recommended Products</h2>
+            <span class="result-badge" id="productCountBadge">14 items</span>
+          </div>
+
+          <div class="toolbar-right">
+            <label for="sortSelect"><i class="fa-solid fa-arrow-up-wide-short"></i> Sort by:</label>
+            <select id="sortSelect">
+              <option value="featured">Featured & Best Match</option>
+              <option value="bestselling">Top Selling</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Customer Rating</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: DEDICATED PAGES CONTAINER (FOR ALL LINKS)         -->
+  <!-- ========================================================= -->
+  <section id="subPageView" class="subpage-wrapper" style="display:none;">
+    <div class="container">
+      <div class="subpage-topbar">
+        <button class="back-home-btn" onclick="navigateTo('home')">
+          <i class="fa-solid fa-arrow-left"></i> Back to SnapBox Storefront
+        </button>
+        <div class="breadcrumb" id="pageBreadcrumb">Home / Page</div>
+      </div>
+      <div id="subPageContainer"></div>
     </div>
   </section>
-
-  <!-- LIGHTNING DEALS CAROUSEL / STRIP -->
-  <section class="lightning-section" id="salesSection">
-    <div class="container">
-      <div class="lightning-header">
-        <div class="lightning-title">
-          <h2><i class="fa-solid fa-bolt"></i> LIGHTNING DEALS</h2>
-          <span class="live-badge">LIMITED STOCK</span>
-        </div>
-        <button class="view-all-link" onclick="filterByTag('lightning')">Filter Lightning Deals Only <i class="fa-solid fa-chevron-right"></i></button>
-      </div>
-      <div class="lightning-strip" id="lightningStrip">
-        <!-- Populated dynamically by script.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- MAIN CATALOG & CLASSIFICATION PRODUCT SECTION -->
-  <main class="catalog-section">
-    <div class="container">
-      <!-- Filter & Sort Control Bar -->
-      <div class="catalog-toolbar">
-        <div class="toolbar-left">
-          <h2 id="catalogHeading">All Recommended Products</h2>
-          <span class="result-badge" id="productCountBadge">16 items</span>
-        </div>
-
-        <div class="toolbar-right">
-          <label for="sortSelect"><i class="fa-solid fa-arrow-up-wide-short"></i> Sort by:</label>
-          <select id="sortSelect">
-            <option value="featured">Featured & Best Match</option>
-            <option value="bestselling">Top Selling</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="rating">Highest Customer Rating</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Product Grid -->
-      <div class="product-grid" id="productGrid">
-        <!-- Full detailed cards rendered via script.js -->
-      </div>
-    </div>
-  </main>
 
   <!-- DETAILED PRODUCT VIEW MODAL -->
   <div class="modal-backdrop" id="productModalBackdrop">
     <div class="product-modal" role="dialog" aria-modal="true">
       <button class="modal-close-btn" id="closeProductModal"><i class="fa-solid fa-xmark"></i></button>
-      <div class="product-modal-body" id="productModalContent">
-        <!-- Populated dynamically when user clicks any product -->
-      </div>
+      <div class="product-modal-body" id="productModalContent"></div>
     </div>
   </div>
 
@@ -175,7 +187,7 @@
   <div class="drawer-backdrop" id="cartBackdrop"></div>
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-drawer-header">
-      <h3><i class="fa-solid fa-cart-shopping"></i> Shopping Cart (<span id="drawerItemCount">0</span>)</h3>
+      <h3><i class="fa-solid fa-cart-shopping"></i> SnapBox Cart (<span id="drawerItemCount">0</span>)</h3>
       <button class="close-drawer-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
@@ -183,14 +195,11 @@
       <i class="fa-solid fa-circle-check"></i> Congrats! You unlocked <strong>FREE Express Delivery</strong>
     </div>
 
-    <div class="cart-items-list" id="cartItemsContainer">
-      <!-- Cart items injected here -->
-    </div>
+    <div class="cart-items-list" id="cartItemsContainer"></div>
 
     <div class="cart-drawer-footer">
-      <!-- Promo Code Box -->
       <div class="promo-code-box">
-        <input type="text" id="promoInput" placeholder="Promo code (try TEMU20)" />
+        <input type="text" id="promoInput" placeholder="Promo code (try SNAP20)" />
         <button id="applyPromoBtn">Apply</button>
       </div>
       <div id="promoMessage" class="promo-msg"></div>
@@ -214,19 +223,18 @@
   <div class="modal-backdrop" id="checkoutModalBackdrop">
     <div class="checkout-modal" role="dialog" aria-modal="true">
       <div class="checkout-header">
-        <h2><i class="fa-solid fa-shield-halved"></i> Secure Checkout & Payment</h2>
+        <h2><i class="fa-solid fa-shield-halved"></i> SnapBox Secure Checkout</h2>
         <button class="modal-close-btn" id="closeCheckoutModal"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <form id="checkoutForm" class="checkout-grid">
-        <!-- Left: Shipping & Payment Method Selection -->
         <div class="checkout-left">
           <div class="checkout-block">
             <h3><span class="step-num">1</span> Shipping Address</h3>
             <div class="form-row">
               <div class="form-group">
                 <label>Full Name *</label>
-                <input type="text" id="shipName" required placeholder="e.g. Chinedu Okafor" />
+                <input type="text" id="shipName" required placeholder="e.g. Abdulrahman Musa" />
               </div>
               <div class="form-group">
                 <label>Phone Number *</label>
@@ -240,11 +248,11 @@
             <div class="form-row">
               <div class="form-group">
                 <label>City / LGA *</label>
-                <input type="text" id="shipCity" required placeholder="e.g. Lagos / Abuja / Zaria" />
+                <input type="text" id="shipCity" required placeholder="e.g. Zaria / Lagos / Abuja" />
               </div>
               <div class="form-group">
                 <label>State / Region *</label>
-                <input type="text" id="shipState" required placeholder="e.g. Lagos State" />
+                <input type="text" id="shipState" required placeholder="e.g. Kaduna State" />
               </div>
             </div>
           </div>
@@ -274,7 +282,6 @@
               </label>
             </div>
 
-            <!-- Dynamic Payment Details Box -->
             <div class="payment-details-panel" id="paymentPanelCard">
               <div class="form-group">
                 <label>Card Number *</label>
@@ -294,29 +301,28 @@
 
             <div class="payment-details-panel hidden" id="paymentPanelTransfer">
               <div class="bank-info-box">
-                <p>Transfer the exact total to the virtual merchant account below:</p>
-                <div class="bank-row"><span>Bank Name:</span><strong>TemuMax Settlement Bank (Wema / Providus)</strong></div>
+                <p>Transfer the exact order amount to our merchant settlement account:</p>
+                <div class="bank-row"><span>Bank Name:</span><strong>SnapBox Settlement Bank (Providus / Wema)</strong></div>
                 <div class="bank-row"><span>Account Number:</span><strong>9048271635</strong></div>
-                <div class="bank-row"><span>Account Name:</span><strong>TEMUMAX MARKETPLACE LTD</strong></div>
-                <small><i class="fa-solid fa-circle-info"></i> Click "Complete Order" after making your transfer for instant verification.</small>
+                <div class="bank-row"><span>Account Name:</span><strong>SNAPBOX COMMERCE LTD</strong></div>
+                <small><i class="fa-solid fa-circle-info"></i> Click "Complete Order & Pay" right after transferring for instant confirmation.</small>
               </div>
             </div>
 
             <div class="payment-details-panel hidden" id="paymentPanelGateway">
               <div class="bank-info-box">
-                <p><i class="fa-solid fa-shield-check"></i> You will be connected securely via <strong>Paystack / Flutterwave</strong> (256-bit SSL encrypted) supporting Verve, Mastercard, Visa, and USSD.</p>
+                <p><i class="fa-solid fa-shield-check"></i> Instant checkout powered by <strong>Paystack & Flutterwave</strong> (256-bit SSL encrypted) supporting Verve, Mastercard, Visa, and Bank USSD.</p>
               </div>
             </div>
 
             <div class="payment-details-panel hidden" id="paymentPanelCod">
               <div class="bank-info-box">
-                <p><i class="fa-solid fa-truck"></i> <strong>Cash or POS Transfer on Delivery:</strong> Inspect your package at your doorstep before paying our courier.</p>
+                <p><i class="fa-solid fa-truck"></i> <strong>Cash or POS Transfer on Delivery:</strong> Inspect your SnapBox package at your doorstep before paying the courier.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Right: Order Review Summary -->
         <div class="checkout-right">
           <div class="order-summary-card">
             <h3>Order Summary (<span id="checkoutItemCount">0</span> items)</h3>
@@ -342,7 +348,7 @@
     </div>
   </div>
 
-  <!-- ORDER RECEIPT & HISTORY MODAL -->
+  <!-- ORDER RECEIPT MODAL -->
   <div class="modal-backdrop" id="receiptModalBackdrop">
     <div class="receipt-modal">
       <button class="modal-close-btn" id="closeReceiptModal"><i class="fa-solid fa-xmark"></i></button>
@@ -350,61 +356,25 @@
     </div>
   </div>
 
-  <!-- DETAILED FOOTER -->
+  <!-- DETAILED FOOTER WITH WORKING PAGE LINKS -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-col">
-        <div class="logo-box footer-logo">TEMU<span>MAX</span></div>
-        <p>Connecting shoppers directly to millions of top-rated manufacturers with unbeatable prices, free shipping, and 90-day buyer protection.</p>
+        <div class="logo-box footer-logo">SNAP<span>BOX</span></div>
+        <p>Connecting shoppers directly to verified manufacturers with factory-direct prices, free express shipping, and 90-day buyer protection.</p>
         <div class="social-icons">
-          <a href="#"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
-          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#social-ig" onclick="showToast('Follow @SnapBoxOfficial on Instagram'); return false;"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#social-tt" onclick="showToast('Follow @SnapBoxOfficial on TikTok'); return false;"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#social-x" onclick="showToast('Follow @SnapBoxOfficial on X'); return false;"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#social-yt" onclick="showToast('Subscribe to SnapBox Deals on YouTube'); return false;"><i class="fa-brands fa-youtube"></i></a>
         </div>
       </div>
 
       <div class="footer-col">
         <h4>Product Classifications</h4>
         <ul>
-          <li><a href="#salesSection" onclick="selectCategory('shoes')">Shoes & Sneakers</a></li>
-          <li><a href="#salesSection" onclick="selectCategory('bags')">Bags, Backpacks & Luggage</a></li>
-          <li><a href="#salesSection" onclick="selectCategory('electronics')">Electronics & Smart Gadgets</a></li>
-          <li><a href="#salesSection" onclick="selectCategory('fashion')">Men & Women Clothing</a></li>
-          <li><a href="#salesSection" onclick="selectCategory('home')">Home & Kitchen Appliances</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Customer Service & Help</h4>
-        <ul>
-          <li><a href="#">Return & Refund Policy (90 Days)</a></li>
-          <li><a href="#">Shipping & Delivery Info</a></li>
-          <li><a href="#">Track Your Order</a></li>
-          <li><a href="#">TemuMax Purchase Protection</a></li>
-          <li><a href="#">Report Suspicious Activity</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Accepted Payment Methods</h4>
-        <div class="payment-badges">
-          <span><i class="fa-brands fa-cc-visa"></i> VISA</span>
-          <span><i class="fa-brands fa-cc-mastercard"></i> Mastercard</span>
-          <span><i class="fa-solid fa-building-columns"></i> Bank Transfer</span>
-          <span><i class="fa-solid fa-wallet"></i> Paystack</span>
-          <span><i class="fa-solid fa-truck"></i> Pay on Delivery</span>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 TemuMax Marketplace Inc. All Rights Reserved. | Privacy Policy | Terms of Use</p>
-    </div>
-  </footer>
-
-  <!-- TOAST NOTIFICATION -->
-  <div class="toast-banner" id="toastBanner"></div>
-
-  <script src="script.js"></script>
-</body>
-</html>
+          <li><a href="#cat-shoes" onclick="openCategoryFromFooter('shoes'); return false;">Shoes & Sneakers</a></li>
+          <li><a href="#cat-bags" onclick="openCategoryFromFooter('bags'); return false;">Bags, Backpacks & Luggage</a></li>
+          <li><a href="#cat-electronics" onclick="openCategoryFromFooter('electronics'); return false;">Electronics & Smart Gadgets</a></li>
+          <li><a href="#cat-fashion" onclick="openCategoryFromFooter('fashion'); return false;">Men & Women Clothing</a></li>
+          <li><a href="#cat-
